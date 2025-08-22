@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Projects — Dev.Portfolio</title>
+  <meta name="description" content="Featured and mini projects by Devendra Pandey. Filter by type or tech, search, and explore." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Poppins:wght@500;700&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg: #0a0f1f; --bg-elev: #0f1530; --text: #e8ecff; --muted: #a0a8c3;
+      --primary: #8b5cf6; --secondary: #06b6d4; --accent: #22d3ee;
+      --grad: linear-gradient(120deg, var(--primary), var(--secondary));
+      --card: rgba(255,255,255,0.06); --border: rgba(255,255,255,0.12);
+      --shadow: 0 20px 40px rgba(0,0,0,0.35);
+      --radius: 16px; --nav-h: 74px; --maxw: 1200px;
+    }
+    .theme-light{
+      --bg: #f6f9ff; --bg-elev: #ffffff; --text: #0b1021; --muted: #5e657f;
+      --card: rgba(0,0,0,0.05); --border: rgba(0,0,0,0.08); --shadow: 0 20px 40px rgba(0,0,0,0.12);
+    }
+    *,*::before,*::after{ box-sizing: border-box; }
+    html{ scroll-behavior:smooth; }
+    body{
+      margin:0; font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial;
+      color:var(--text);
+      background: radial-gradient(1200px 600px at 10% -10%, #1a245a33, transparent 60%),
+                  radial-gradient(1000px 800px at 110% 10%, #0ea5e955, transparent 50%),
+                  var(--bg);
+      line-height:1.55;
+    }
+    .container{ width:min(100% - 32px, var(--maxw)); margin-inline:auto; }
+    .section{ padding: 24px 0 58px; } /* overall a bit more bottom padding */
+    .glass{ background: var(--card); border:1px solid var(--border); backdrop-filter: saturate(140%) blur(10px); }
+    .btn{ display:inline-flex; align-items:center; gap:10px; padding:12px 18px; border-radius:12px; border:1px solid var(--border); text-decoration:none; color:var(--text); background:linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); transition: transform .15s ease, background .2s ease, border-color .2s ease; }
+    .btn:hover{ transform: translateY(-2px); border-color: transparent; }
+    .btn.primary{ background: var(--grad); border:none; color:#fff; box-shadow: 0 10px 30px rgba(99,102,241,.3); }
+    .btn.small{ padding:10px 14px; font-size:14px; border-radius:10px; }
+    .tag{ display:inline-flex; align-items:center; gap:8px; padding:6px 10px; font-size:13px; color:var(--text); background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); border:1px solid var(--border); border-radius:999px; }
+    .muted{ color:var(--muted); }
+
+    /* Nav */
+    .nav{ position: sticky; top:0; z-index:50; height:var(--nav-h); display:flex; align-items:center; }
+    .nav .shell{ height:100%; display:flex; align-items:center; justify-content:space-between; gap:14px; padding:10px 0; }
+    .nav .bar{ width:100%; display:flex; align-items:center; justify-content:space-between; padding:10px 16px; border-radius:14px; box-shadow: var(--shadow); }
+    .logo{ display:flex; align-items:center; gap:12px; text-decoration:none; color:var(--text); font-family:Poppins, Inter, sans-serif; font-weight:700; }
+    .logo .mark{ width:36px; height:36px; border-radius:10px; background:var(--grad); display:grid; place-items:center; color:#fff; font-weight:700; }
+    .nav-links{ display:flex; align-items:center; gap:16px; list-style:none; margin:0; padding:0; }
+    .nav-links a{ text-decoration:none; color:var(--text); padding:10px 12px; border-radius:10px; font-weight:500; font-size:15px; }
+    .nav-links a:hover, .nav-links a.active{ background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); }
+    .nav-actions{ display:flex; align-items:center; gap:10px; }
+    .icon-btn{ width:40px; height:40px; display:grid; place-items:center; border-radius:10px; border:1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); cursor:pointer; color:var(--text); }
+    .hamburger{ display:none; }
+    .mobile-menu{ position: fixed; inset: var(--nav-h) 0 auto 0; background: var(--bg-elev); border-top:1px solid var(--border); display:none; padding:16px; z-index:40; }
+    .mobile-menu.open{ display:block; }
+    .mobile-menu a{ display:block; padding:14px 12px; border-radius:10px; color:var(--text); text-decoration:none; }
+    .mobile-menu a:hover{ background: var(--card); }
+    @media(max-width:720px){ .nav-links{ display:none; } .hamburger{ display:grid; } }
+
+    /* Hero (compact) */
+    .hero.section{ padding: 8px 0 14px; } /* top gap minimized */
+    .hero .wrap{ display:grid; grid-template-columns: 1fr; gap:8px; }
+    .hero h1{ font-size: 40px; line-height:1.08; margin:0 0 8px; font-family:Poppins, Inter, sans-serif; letter-spacing:-.5px; }
+    .hero p{ color:var(--muted); margin:0 0 10px; }
+
+    /* Stats */
+    .stats-bar{ display:grid; grid-template-columns: repeat(3, 1fr); gap:12px; padding:12px; border-radius:14px; }
+    .stat{ border-radius:12px; padding:14px; border:1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.02)); }
+    .stat b{ display:block; font-size:22px; }
+    .stat small{ color:var(--muted); }
+
+    /* Filters bar */
+    .filters{ position: sticky; top: calc(var(--nav-h) + 6px); z-index:30; padding:10px; border-radius:14px; display:flex; flex-wrap:wrap; gap:10px; align-items:center; box-shadow: var(--shadow); }
+    .chip{ padding:8px 12px; border-radius:999px; border:1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,0.08), rgba(255,255,255,0.02)); color:var(--text); cursor:pointer; font-size:14px; }
+    .chip.active{ background: var(--grad); color:#fff; border:none; box-shadow: 0 8px 24px rgba(34,211,238,.25); }
+    .sep{ width:1px; height:28px; background:var(--border); margin:0 4px; }
+    .search{ flex:1 1 260px; display:flex; align-items:center; gap:8px; padding:8px 12px; border-radius:12px; border:1px solid var(--border); background: rgba(255,255,255,0.03); }
+    .search input{ width:100%; border:none; outline:none; background:transparent; color:var(--text); }
+    .count{ font-size:13px; color:var(--muted); }
+
+    /* Grid + Cards */
+    .projects-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap:18px; margin-top:14px; }
+    .p-card{ border-radius:16px; overflow:hidden; border:1px solid var(--border); background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); display:flex; flex-direction:column; transition: transform .2s ease, box-shadow .2s ease; }
+    .p-card:hover{ transform: translateY(-6px); box-shadow: var(--shadow); }
+    .p-card .thumb{ height:180px; background: linear-gradient(120deg, #1f2855, #14203a); }
+    .p-card .thumb img{ width:100%; height:100%; object-fit:cover; display:block; }
+    .p-card .body{ padding:14px; display:flex; flex-direction:column; gap:10px; flex:1; }
+    .p-card .title{ font-weight:700; font-size:18px; }
+    .p-card .desc{ color:var(--muted); font-size:14px; }
+    .p-card .tags{ display:flex; gap:8px; flex-wrap:wrap; }
+    .p-card .actions{ margin-top:auto; display:flex; gap:10px; flex-wrap:wrap; }
+
+    /* Spotlight */
+    .spotlight{ border-radius:18px; padding:18px; display:grid; grid-template-columns: 1.1fr .9fr; gap:16px; align-items:center; overflow:hidden; background: linear-gradient(120deg, #1f2855, #14203a); border:1px solid var(--border); }
+    .spotlight .img{ height:260px; border-radius:14px; overflow:hidden; border:1px solid var(--border); background: var(--bg-elev); }
+    .spotlight .img img{ width:100%; height:100%; object-fit:cover; display:block; }
+    @media(max-width:900px){ .spotlight{ grid-template-columns:1fr; } .spotlight .img{ height:220px; } }
+
+    /* Workflow + Tools */
+    .workflow-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap:14px; }
+    .step{ border:1px solid var(--border); border-radius:14px; padding:14px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); }
+    .tools-cloud{ display:flex; flex-wrap:wrap; gap:10px; }
+
+    /* FAQ */
+    .faq{ display:grid; gap:10px; }
+    details.faq-item{ border:1px solid var(--border); border-radius:14px; padding:12px 14px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); }
+    details summary{ cursor:pointer; font-weight:600; }
+    details[open]{ box-shadow: var(--shadow); }
+
+    /* Reveal + Blobs + Footer */
+    .reveal{ opacity:0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible{ opacity:1; transform:none; }
+    .bg-blobs{ position:fixed; inset:0; pointer-events:none; z-index:-1; overflow:hidden; }
+    .blob{ position:absolute; width:400px; height:400px; background: radial-gradient(circle at 30% 30%, #7c3aed88, transparent 60%); filter: blur(50px); border-radius:50%; animation: float 18s ease-in-out infinite; opacity:.5; }
+    .blob.b2{ background: radial-gradient(circle at 60% 60%, #06b6d477, transparent 60%); width:460px; height:460px; animation-duration:22s; }
+    .blob.b3{ background: radial-gradient(circle at 40% 40%, #22d3ee66, transparent 60%); width:380px; height:380px; animation-duration:26s; }
+    .blob.b1{ top:-80px; left:-120px;} .blob.b2{ bottom:-120px; right:-140px;} .blob.b3{ top:30%; right:-120px;}
+    @keyframes float{ 0%,100%{ transform: translate(0,0) rotate(0deg);} 50%{ transform: translate(40px, -30px) rotate(10deg);} }
+
+    footer{ padding: 24px 0 40px; color: var(--muted); }
+    .foot{ display:flex; align-items:center; justify-content:space-between; gap:12px; border-top:1px solid var(--border); padding-top:16px; }
+    .foot a{ color:var(--muted); text-decoration:none; } .foot a:hover{ color:var(--text); }
+
+    #backToTop{ position: fixed; right: 16px; bottom: 16px; z-index: 30; display: none; }
+    #backToTop.show{ display: grid; }
+  </style>
+</head>
+<body>
+  <!-- Background blobs -->
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+  </div>
+
+  <!-- Nav -->
+  <header class="nav">
+    <div class="container shell">
+      <div class="bar glass">
+        <a href="index.html" class="logo" aria-label="Go to Home">
+          <span class="mark">DP</span><span>Dev.Portfolio</span>
+        </a>
+        <ul class="nav-links">
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="projects.html?tab=major" class="active">Major Projects</a></li>
+          <li><a href="projects.html?tab=mini">Mini Projects</a></li>
+          <li><a href="index.html#experience">Experience</a></li>
+          <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+          <button id="themeToggle" class="icon-btn" aria-label="Toggle theme">
+            <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M12 3v2M12 19v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+              <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/>
+            </svg>
+          </button>
+          <button id="menuToggle" class="icon-btn hamburger" aria-label="Open menu">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+              <path d="M3 7h18M3 12h18M3 17h18" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+    <nav id="mobileMenu" class="mobile-menu">
+      <div class="container">
+        <a href="index.html#about" onclick="closeMenu()">About</a>
+        <a href="index.html#skills" onclick="closeMenu()">Skills</a>
+        <!-- Projects links removed from mobile menu -->
+        <a href="index.html#experience" onclick="closeMenu()">Experience</a>
+        <a href="index.html#contact" onclick="closeMenu()">Contact</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- Hero (compact) -->
+    <section class="hero section">
+      <div class="container wrap">
+        <div class="reveal">
+          <div class="tag" style="margin-bottom:10px;">Showcase</div>
+          <h1>Projects Gallery</h1>
+          <p class="muted">Filter by type or tech, search by title, and explore both major and mini projects.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Quick Stats -->
+    <section class="container">
+      <div class="stats-bar glass reveal">
+        <div class="stat">
+          <small>Total</small>
+          <b id="totalAll">0</b>
+        </div>
+        <div class="stat">
+          <small>Major</small>
+          <b id="totalMajor">0</b>
+        </div>
+        <div class="stat">
+          <small>Mini</small>
+          <b id="totalMini">0</b>
+        </div>
+      </div>
+    </section>
+
+    <!-- Filters -->
+    <section class="container">
+      <div class="filters glass reveal" role="region" aria-label="Project filters">
+        <div>
+          <button class="chip" data-type="all">All</button>
+          <button class="chip" data-type="major">Major</button>
+          <button class="chip" data-type="mini">Mini</button>
+        </div>
+        <span class="sep" aria-hidden="true"></span>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="chip tech" data-tech="HTML">HTML</button>
+          <button class="chip tech" data-tech="CSS">CSS</button>
+          <button class="chip tech" data-tech="JS">JS</button>
+          <button class="chip tech" data-tech="API">API</button>
+          <button class="chip tech" data-tech="Bootstrap">Bootstrap</button>
+          <button class="chip tech" data-tech="WordPress">WordPress</button>
+          <button class="chip tech" data-tech="MySQL">MySQL</button>
+        </div>
+        <span class="sep" aria-hidden="true"></span>
+        <label class="search" style="min-width:220px;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none">
+            <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.6"/><path d="M20 20l-3.2-3.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+          <input id="searchInput" type="search" placeholder="Search projects..." />
+        </label>
+        <div class="count" id="countLabel">Showing 0</div>
+      </div>
+    </section>
+
+    <!-- Projects Grid -->
+    <section class="section">
+      <div class="container">
+        <div id="projectsGrid" class="projects-grid"></div>
+        <div id="noResults" class="muted" style="display:none; text-align:center; margin-top:16px;">No projects found. Try different filters.</div>
+      </div>
+    </section>
+
+    <!-- Spotlight -->
+    <section class="section">
+      <div class="container">
+        <div class="reveal">
+          <h2 style="margin:0 0 10px; font-family:Poppins, Inter, sans-serif;">Project Spotlight</h2>
+          <p class="muted" style="margin:0 0 12px;">A highlight from my recent work.</p>
+        </div>
+        <div class="spotlight reveal">
+          <div>
+            <div class="tag" style="margin-bottom:10px;">Featured</div>
+            <h3 style="margin:0 0 8px;">Online Store Website</h3>
+            <p class="muted" style="margin:0 0 12px;">Mobile-friendly store with smooth sections, responsive UI, and clean components.</p>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <a class="btn primary" href="https://kishanpande724.github.io/KP-Kart/" target="_blank" rel="noopener">View Live</a>
+              <span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span>
+            </div>
+          </div>
+          <div class="img">
+            <img src="store.jpg" alt="Online Store Preview">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Workflow + Tools -->
+    <section class="section">
+      <div class="container">
+        <div class="reveal">
+          <h2 style="margin:0 0 10px; font-family:Poppins, Inter, sans-serif;">Workflow & Tools</h2>
+          <p class="muted" style="margin:0 0 12px;">How I build and what I use.</p>
+        </div>
+        <div class="workflow-grid reveal">
+          <div class="step">
+            <b>1. Plan</b>
+            <p class="muted">Requirements, wireframes, scope and milestones.</p>
+          </div>
+          <div class="step">
+            <b>2. Design</b>
+            <p class="muted">Clean UI with accessibility and responsiveness.</p>
+          </div>
+          <div class="step">
+            <b>3. Build</b>
+            <p class="muted">HTML, CSS, JS with reusable components.</p>
+          </div>
+          <div class="step">
+            <b>4. Polish</b>
+            <p class="muted">Performance, testing, deploy and docs.</p>
+          </div>
+        </div>
+
+        <div style="height:12px;"></div>
+
+        <div class="tools-cloud reveal">
+          <span class="tag">VS Code</span>
+          <span class="tag">Git</span>
+          <span class="tag">GitHub</span>
+          <span class="tag">Chrome DevTools</span>
+          <span class="tag">Netlify</span>
+          <span class="tag">Vercel</span>
+          <span class="tag">Figma (basics)</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section">
+      <div class="container">
+        <div class="reveal">
+          <h2 style="margin:0 0 10px; font-family:Poppins, Inter, sans-serif;">FAQ</h2>
+        </div>
+        <div class="faq">
+          <details class="faq-item reveal">
+            <summary>Can you add backend?</summary>
+            <p class="muted">Basic integrations are fine (Formspree, simple APIs). For full-stack, I collaborate or use services.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Performance optimizations?</summary>
+            <p class="muted">Lazy images, minified assets, reusable components, and light animations.</p>
+          </details>
+          <details class="faq-item reveal">
+            <summary>Timeline for a small site?</summary>
+            <p class="muted">Simple landing page: 2–5 days. Multi-page portfolio: 5–10 days.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container foot">
+      <div>&copy; <span id="year"></span> Devendra Pandey.</div>
+      <div class="links">
+        <a href="index.html#about">About</a>
+        <a href="projects.html?tab=major">Projects</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <button id="backToTop" class="icon-btn" aria-label="Back to top" title="Back to top">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none">
+      <path d="M12 19V5m0 0l-7 7m7-7l7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <script>
+    const $ = (s, sc=document) => sc.querySelector(s);
+    const $$ = (s, sc=document) => [...sc.querySelectorAll(s)];
+
+    // Theme toggle
+    const themeToggle = $('#themeToggle');
+    const themeIcon = $('#themeIcon');
+    const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+    const savedTheme = localStorage.getItem('theme');
+    if(savedTheme === 'light' || (!savedTheme && prefersLight)){ document.body.classList.add('theme-light'); }
+    const setIcon = () => {
+      themeIcon.innerHTML = document.body.classList.contains('theme-light')
+        ? '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z" stroke="currentColor" stroke-width="1.6" fill="none"/>'
+        : '<path d="M12 3v2M12 19v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.6"/>';
+    };
+    setIcon();
+    themeToggle?.addEventListener('click', () => {
+      document.body.classList.toggle('theme-light');
+      localStorage.setItem('theme', document.body.classList.contains('theme-light') ? 'light' : 'dark');
+      setIcon();
+    });
+
+    // Mobile menu
+    const menuToggle = $('#menuToggle');
+    const mobileMenu = $('#mobileMenu');
+    const closeMenu = () => mobileMenu.classList.remove('open');
+    window.closeMenu = closeMenu;
+    menuToggle?.addEventListener('click', () => mobileMenu.classList.toggle('open'));
+    window.addEventListener('resize', () => { if(window.innerWidth > 720) closeMenu(); });
+
+    // Data
+    const projectsData = [
+      // Major (12)
+      { id:'p1',  type:'major', title:'Portfolio v1', img:'port.jpg', tags:['HTML','CSS','JS'], desc:'Clean personal portfolio with a responsive layout.', live:'#' },
+      { id:'p2',  type:'major', title:'Gaming Tournament web', img:'tour.webp', tags:['HTML','CSS','JS'], desc:'All types of tournaments, fully responsive.', live:'#' },
+      { id:'p3',  type:'major', title:'Online Store Website', img:'store.jpg', tags:['HTML','CSS','JS'], desc:'Mobile-friendly store with smooth sections.', live:'#' },
+      { id:'p4',  type:'major', title:'Media Toolkit', img:'Size reduce.png', tags:['HTML','CSS','JS'], desc:'Image/video size reducer + video-to-audio converter.', live:'#' },
+      { id:'p5',  type:'major', title:'AI Assistant', img:'assistant.png', tags:['HTML','CSS','JS','API'], desc:'Tasks, weather/temperature, music — responsive.', live:'#' },
+      { id:'p6',  type:'major', title:'Upcoming', img:'#', tags:['HTML','CSS','JS'], desc:'...' },
+      { id:'p7',  type:'major', title:'Upcoming', img:'#', tags:['HTML','CSS','JS'], desc:'...' },
+      { id:'p8',  type:'major', title:'Upcoming', img:'#', tags:['HTML','CSS','JS'], desc:'...' },
+      { id:'p9',  type:'major', title:'Upcoming', img:'#', tags:['HTML','CSS','JS'], desc:'...' },
+      { id:'p10', type:'major', title:'Upcoming', img:'#', tags:['HTML','CSS','JS'], desc:'...' },
+      { id:'p11', type:'major', title:'Upcoming', img:'#', tags:['HTML','CSS','JS'], desc:'...' },
+      { id:'p12', type:'major', title:'Upcoming', img:'#', tags:['HTML','CSS','JS'], desc:'...' },
+
+      // Mini (15)
+      { id:'m1',  type:'mini', title:'Upcoming', img:'assets/mini/mi1.jpg', tags:['HTML','CSS','JS'], desc:'Simple counter with controls.', live:'#' },
+      { id:'m2',  type:'mini', title:'Upcoming', img:'assets/mini/mi2.jpg', tags:['HTML','CSS','JS'], desc:'Start/stop/lap stopwatch.', live:'#' },
+      { id:'m3',  type:'mini', title:'Upcoming', img:'assets/mini/mi3.jpg', tags:['JS','API'], desc:'Fetch API powered quotes.', live:'#' },
+      { id:'m4',  type:'mini', title:'Upcoming', img:'assets/mini/mi4.jpg', tags:['HTML','CSS','JS'], desc:'Split bills and tips.', live:'#' },
+      { id:'m5',  type:'mini', title:'Upcoming', img:'assets/mini/mi5.jpg', tags:['HTML','CSS','JS'], desc:'Pick and copy colors.', live:'#' },
+      { id:'m6',  type:'mini', title:'Upcoming', img:'assets/mini/mi6.jpg', tags:['CSS','JS'], desc:'Reveal elements on scroll.', live:'#' },
+      { id:'m7',  type:'mini', title:'Upcoming', img:'assets/mini/mi7.jpg', tags:['HTML','CSS','JS'], desc:'Collapsible sections.', live:'#' },
+      { id:'m8',  type:'mini', title:'Upcoming', img:'assets/mini/mi8.jpg', tags:['HTML','CSS','JS'], desc:'Reusable modal UI.', live:'#' },
+      { id:'m9',  type:'mini', title:'Upcoming', img:'assets/mini/mi9.jpg', tags:['JS'], desc:'Regex + messages.', live:'#' },
+      { id:'m10', type:'mini', title:'Upcoming', img:'assets/mini/mi10.jpg', tags:['CSS','JS'], desc:'Parallax effect demo.', live:'#' },
+      { id:'m11', type:'mini', title:'Upcoming', img:'assets/mini/mi11.jpg', tags:['JS'], desc:'Live list filter.', live:'#' },
+      { id:'m12', type:'mini', title:'Upcoming', img:'assets/mini/mi12.jpg', tags:['HTML','CSS','JS'], desc:'Accessible tabs.', live:'#' },
+      { id:'m13', type:'mini', title:'Upcoming', img:'assets/mini/mi13.jpg', tags:['JS'], desc:'Type/delete animation.', live:'#' },
+      { id:'m14', type:'mini', title:'Upcoming', img:'assets/mini/mi14.jpg', tags:['JS'], desc:'Queue + dismiss.', live:'#' },
+      { id:'m15', type:'mini', title:'Upcoming', img:'assets/mini/mi15.jpg', tags:['HTML','CSS','JS'], desc:'...' }
+    ];
+
+    // Filters state
+    const typeButtons = $$('.filters [data-type]');
+    const techButtons = $$('.filters .tech');
+    const searchInput = $('#searchInput');
+    const grid = $('#projectsGrid');
+    const countLabel = $('#countLabel');
+    const noResults = $('#noResults');
+
+    let selectedType = 'all';
+    const selectedTechs = new Set();
+    let searchTerm = '';
+
+    // Preselect type from ?tab
+    const urlParams = new URLSearchParams(location.search);
+    const tab = urlParams.get('tab');
+    if(tab === 'mini') selectedType = 'mini';
+    if(tab === 'major') selectedType = 'major';
+
+    // Totals
+    const totalAll = projectsData.length;
+    const totalMajor = projectsData.filter(p => p.type==='major').length;
+    const totalMini = projectsData.filter(p => p.type==='mini').length;
+    $('#totalAll').textContent = totalAll;
+    $('#totalMajor').textContent = totalMajor;
+    $('#totalMini').textContent = totalMini;
+
+    function applyActiveStates(){
+      typeButtons.forEach(b => b.classList.toggle('active', b.dataset.type === selectedType || (selectedType==='all' && b.dataset.type==='all')));
+      techButtons.forEach(b => b.classList.toggle('active', selectedTechs.has(b.dataset.tech)));
+    }
+
+    function matchesFilters(p){
+      if(selectedType !== 'all' && p.type !== selectedType) return false;
+      if(selectedTechs.size){
+        for(const t of selectedTechs){ if(!p.tags.includes(t)) return false; }
+      }
+      if(searchTerm){
+        const t = (p.title + ' ' + (p.desc || '') + ' ' + p.tags.join(' ')).toLowerCase();
+        if(!t.includes(searchTerm.toLowerCase())) return false;
+      }
+      return true;
+    }
+
+    function cardHTML(p){
+      const tags = (p.tags||[]).map(t => `<span class="tag">${t}</span>`).join('');
+      const liveBtn = p.live ? `<a class="btn small primary" href="${p.live}" target="_blank" rel="noopener">Live</a>` : '';
+      const codeBtn = p.code ? `<a class="btn small" href="${p.code}" target="_blank" rel="noopener">Code</a>` : '';
+      return `
+        <article class="p-card reveal" data-type="${p.type}">
+          <div class="thumb">${p.img ? `<img src="${p.img}" alt="${p.title}">` : ''}</div>
+          <div class="body">
+            <div class="tags">${tags}</div>
+            <div class="title">${p.title}</div>
+            <p class="desc">${p.desc || ''}</p>
+            <div class="actions">${liveBtn}${codeBtn}</div>
+          </div>
+        </article>
+      `;
+    }
+
+    function render(){
+      const items = projectsData.filter(matchesFilters);
+      grid.innerHTML = items.map(cardHTML).join('');
+      countLabel.textContent = `Showing ${items.length} of ${projectsData.length}`;
+      noResults.style.display = items.length ? 'none' : 'block';
+      observeReveal();
+    }
+
+    function observeReveal(){
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(en => { if(en.isIntersecting){ en.target.classList.add('visible'); io.unobserve(en.target); } });
+      }, { threshold: 0.12 });
+      $$('.reveal', grid).forEach(el => io.observe(el));
+      // also animate all static reveals
+      $$('.reveal').forEach(el => io.observe(el));
+    }
+
+    // Events
+    typeButtons.forEach(btn => btn.addEventListener('click', () => { selectedType = btn.dataset.type; applyActiveStates(); render(); }));
+    techButtons.forEach(btn => btn.addEventListener('click', () => {
+      const tech = btn.dataset.tech;
+      if(selectedTechs.has(tech)) selectedTechs.delete(tech); else selectedTechs.add(tech);
+      applyActiveStates(); render();
+    }));
+    searchInput.addEventListener('input', (e) => { searchTerm = e.target.value.trim(); render(); });
+
+    // Init
+    applyActiveStates(); render();
+
+    // Back to top
+    const backToTop = $('#backToTop');
+    window.addEventListener('scroll', () => { if(window.scrollY > 500){ backToTop.classList.add('show'); } else { backToTop.classList.remove('show'); } });
+    backToTop.addEventListener('click', () => window.scrollTo({ top:0, behavior:'smooth' }));
+
+    // Year
+    $('#year').textContent = new Date().getFullYear();
+
+    // Set correct nav active based on tab
+    const navLinks = $$('.nav-links a');
+    navLinks.forEach(a => a.classList.remove('active'));
+    if(tab === 'mini'){
+      const mini = [...navLinks].find(a => a.getAttribute('href')?.includes('tab=mini'));
+      mini?.classList.add('active');
+    } else {
+      const major = [...navLinks].find(a => a.getAttribute('href')?.includes('tab=major'));
+      major?.classList.add('active');
+    }
+  </script>
+</body>
+</html>
